@@ -1,0 +1,24 @@
+# Large raw and processed datasets (exceed GitHub's 100 MB limit)
+harddrive.csv
+archive.zip
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+*.csv
+*.parquet
+*.parquet.tmp
+*.duckdb
+*.duckdb.wal
+
+# Python caches and test artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Keep privacy-safe aggregate metadata
+!data/metadata/metadata.json

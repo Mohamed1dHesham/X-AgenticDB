@@ -1,0 +1,6 @@
+# Core data engineering dependencies for X-AgenticDB
+pandas>=2.2.0
+duckdb>=2.0.0
+pyarrow>=18.0.0
+numpy>=2.5.0
+pytest>=8.0.0
