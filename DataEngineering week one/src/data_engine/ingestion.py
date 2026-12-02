@@ -77,6 +77,7 @@ def locate_and_validate_dataset(
     Search order when ``csv_path`` is not explicitly provided:
     1. ``<project_root>/data/raw/harddrive.csv``
     2. ``<project_root>/harddrive.csv`` (kept in place without duplicating)
+    3. ``<project_root>/../harddrive.csv`` (parent repo root when run from a subfolder)
     """
     dirs = ensure_project_directories(project_root)
     root = dirs["project_root"]
@@ -93,6 +94,7 @@ def locate_and_validate_dataset(
         csv_candidates = [
             raw_dir / DEFAULT_CSV_NAME,
             root / DEFAULT_CSV_NAME,
+            root.parent / DEFAULT_CSV_NAME,
         ]
         for candidate in csv_candidates:
             if candidate.exists() and candidate.is_file():

@@ -1,10 +1,12 @@
 # Large raw and processed datasets (exceed GitHub's 100 MB limit)
 harddrive.csv
 archive.zip
+**/data/raw/*
+!**/data/raw/.gitkeep
+**/data/processed/*
+!**/data/processed/.gitkeep
 data/raw/*
-!data/raw/.gitkeep
 data/processed/*
-!data/processed/.gitkeep
 *.csv
 *.parquet
 *.parquet.tmp
@@ -21,4 +23,4 @@ venv/
 env/
 
 # Keep privacy-safe aggregate metadata
-!data/metadata/metadata.json
+!DataEngineering week one/data/metadata/metadata.json

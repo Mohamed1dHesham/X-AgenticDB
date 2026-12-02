@@ -182,7 +182,11 @@ def test_metadata_extraction_and_main_cli(tmp_path: Path) -> None:
 def test_real_project_artifacts_if_present() -> None:
     """Validate the real graduation dataset outputs once main.py has been run."""
     project_root = Path(__file__).resolve().parent.parent
-    csv_path = project_root / "harddrive.csv"
+    csv_path = (
+        project_root / "harddrive.csv"
+        if (project_root / "harddrive.csv").exists()
+        else project_root.parent / "harddrive.csv"
+    )
     pq_path = project_root / "data" / "processed" / "harddrive.parquet"
     meta_path = project_root / "data" / "metadata" / "metadata.json"
     db_path = project_root / "data" / "x_agenticdb.duckdb"
